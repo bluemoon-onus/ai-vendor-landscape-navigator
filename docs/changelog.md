@@ -5,6 +5,21 @@
 
 ---
 
+## [1.7.1] 2026-11-27 — Add Kimi & Seedance
+
+### Added
+- **Kimi** (Moonshot AI, Foundation): K3.1 Pro 오픈 웨이트, $2/$10, 1M 컨텍스트, AWS Bedrock 제공, Cursor Composer 기반 모델
+- **Seedance 2.5** (ByteDance, Multimedia): 30초 네이티브 영상·4K·오디오 동시 생성, Dreamina $15/mo~, 저작권 분쟁 리스크 명시
+- Decision Flow: Kimi를 code-assist / 저예산 / data-analytics 보너스 및 Bedrock·HF·NIM 호환성에 반영
+
+### Fixed
+- Runway 한국어 가격 라벨 $12 → $15
+
+### Notes (미확인)
+- Kimi 공식 가격표 직접 확인 불가(제3자 출처), Dreamina 상위 플랜 가격 지역별 상이
+
+---
+
 ## [1.7.0] 2026-11-27 — Vendor & model data refresh (Nov 2026)
 
 ### Added
