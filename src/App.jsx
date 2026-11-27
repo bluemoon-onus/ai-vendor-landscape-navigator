@@ -41,8 +41,6 @@ const LOGOS = {
   "wandb":               { abbr:"W&B",       bg:"#FFBE00", color:"#1A1A1A", border:"#D49E00", home:"https://wandb.ai" },
   "llamaindex":          { abbr:"LlamaIndex",bg:"#7C3AED", color:"#fff", border:"#5E24D0", home:"https://www.llamaindex.ai" },
   "weaviate":            { abbr:"Weaviate",  bg:"#1D2030", color:"#FA0050", border:"#111520", home:"https://weaviate.io" },
-  "mlflow":              { abbr:"MLflow",    bg:"#0194E2", color:"#fff", border:"#0177B8", home:"https://mlflow.org" },
-  "chroma":              { abbr:"Chroma",    bg:"#F47B20", color:"#fff", border:"#C85E0A", home:"https://www.trychroma.com" },
   "elevenlabs":          { abbr:"11Labs",    bg:"#1A1A1A", color:"#fff", border:"#444",    home:"https://elevenlabs.io" },
   "midjourney":          { abbr:"MJ",        bg:"#1A1A1A", color:"#fff", border:"#444",    home:"https://www.midjourney.com" },
   "stability":           { abbr:"SD",        bg:"#7D22F7", color:"#fff", border:"#6012D4", home:"https://stability.ai" },
@@ -134,8 +132,6 @@ const V = [
   { id:"wandb",       name:"Weights & Biases",org:"W&B (CoreWeave)",             layer:"tooling", priceFree:true,  priceLabel:"$60/mo~", useCases:["data-analytics","code-assist"],                                                                                              pricing:"Free + Team/Enterprise",bestFit:"ML/AI Research teams",    strengths:["Best experiment tracking UI","Model evaluation & comparison","Prompt engineering tools"],                         limitations:["ML-team focused, not business-user friendly","Overlap with cloud-native MLOps","Learning curve for non-ML"],    insight:"Figma for ML teams. If the customer has a serious ML team, W&B is likely already on their radar.",                    metrics:{performance:7,integration:6,cost:7,enterprise:6,scalability:7,community:8} },
   { id:"llamaindex",  name:"LlamaIndex",      org:"LlamaIndex",      layer:"tooling", priceFree:true,  priceLabel:"$50/mo~",  useCases:["doc-intel","customer-service","data-analytics","e-commerce","legal"],                                                       pricing:"Open Source + Cloud", bestFit:"Data-centric AI apps",      strengths:["Best data ingestion framework","Advanced RAG patterns","LlamaParse for document processing"],                     limitations:["Overlaps with LangChain","Smaller ecosystem","Less general-purpose"],                                            insight:"Complementary to LangChain. LlamaIndex excels at data ingestion; LangChain at orchestration.",                        metrics:{performance:7,integration:7,cost:9,enterprise:5,scalability:7,community:8} },
   { id:"weaviate",    name:"Weaviate",        org:"Weaviate",        layer:"tooling", priceFree:true,  priceLabel:"$45/mo~",      useCases:["doc-intel","customer-service","sales-intel","e-commerce"],                                                                  pricing:"Open Source + Cloud", bestFit:"Hybrid Search Apps",        strengths:["Hybrid vector + keyword search","Multi-tenancy support","GraphQL API"],                                            limitations:["More complex than Pinecone","More operational knowledge required","Smaller community"],                          insight:"Choose over Pinecone when hybrid search or multi-tenant architecture is needed.",                                      metrics:{performance:8,integration:6,cost:8,enterprise:6,scalability:8,community:6} },
-  { id:"mlflow",      name:"MLflow",          org:"Databricks",      layer:"tooling", priceFree:true,  priceLabel:"Open Source",  useCases:["data-analytics","code-assist"],                                                                                              pricing:"Open Source",         bestFit:"MLOps teams",               strengths:["Open source MLOps standard","Model registry & deployment","Deep Databricks integration"],                         limitations:["UI less polished than W&B","GenAI features catching up","Better for traditional ML"],                             insight:"Open-source MLOps backbone. For customers resistant to another SaaS vendor, MLflow is the self-hosted answer.",        metrics:{performance:7,integration:7,cost:10,enterprise:6,scalability:7,community:8} },
-  { id:"chroma",      name:"Chroma",          org:"Chroma",          layer:"tooling", priceFree:true,  priceLabel:"Cloud $0~250/mo",   useCases:["doc-intel","customer-service","code-assist"],                                                                               pricing:"Open Source",         bestFit:"AI Startups & Prototyping", strengths:["Easiest vector DB to get started","Python-native, developer-friendly","Active community & rapid iteration"],       limitations:["Less production-hardened than Pinecone","Smaller enterprise footprint","Limited at large scale"],               insight:"Fastest path from zero to RAG prototype. Production teams often migrate to Pinecone.",                                 metrics:{performance:6,integration:8,cost:10,enterprise:3,scalability:5,community:8} },
   /* MULTIMEDIA — NEW */
   { id:"elevenlabs", name:"ElevenLabs",       org:"ElevenLabs",      layer:"multimedia", priceFree:true,  priceLabel:"$6/mo~",     useCases:["content-gen","video-creation","advertising","customer-service","blog-seo"],   pricing:"Freemium",        bestFit:"Voice Content Teams",       strengths:["Most realistic AI voice cloning","29+ languages supported","Real-time streaming voice API"],                     limitations:["Audio output only","Premium pricing at high volume","Voice cloning IP concerns"],                               insight:"Clear leader in AI voice. Podcasters, video creators, and customer service bots use this as the standard.",           metrics:{performance:9,integration:7,cost:6,enterprise:6,scalability:8,community:8} },
   { id:"midjourney", name:"Midjourney",       org:"Midjourney",      layer:"multimedia", priceFree:false, priceLabel:"$10/mo~",    useCases:["content-gen","advertising","e-commerce","video-creation"],                     pricing:"$10-60/mo",       bestFit:"Creative & Marketing",      strengths:["Industry-leading image quality & aesthetics","Consistent style output","Vibrant community"],                     limitations:["Discord-only interface","No public API","Limited commercial terms"],                                            insight:"Gold standard for AI image quality. Marketers, designers, and brands choose Midjourney for premium visuals.",          metrics:{performance:10,integration:4,cost:7,enterprise:4,scalability:6,community:9} },
@@ -178,8 +174,6 @@ const KO = {
   "wandb":               { pricing:"무료 + 팀/엔터프라이즈",bestFit:"ML/AI 연구팀",strengths:["최고의 실험 추적 UI","모델 평가 & 비교","프롬프트 엔지니어링 도구"],limitations:["ML팀 중심","클라우드 네이티브 MLOps와 중복","ML 비전문가 학습 곡선"],insight:"'ML팀을 위한 Figma.'" },
   "llamaindex":          { pricing:"오픈소스 + 클라우드",bestFit:"데이터 중심 AI 앱",strengths:["최고의 데이터 수집 프레임워크","고급 RAG 패턴","LlamaParse 문서 처리"],limitations:["LangChain과 중복","작은 생태계","범용성 부족"],insight:"LangChain의 보완재." },
   "weaviate":            { pricing:"오픈소스 + 클라우드",bestFit:"하이브리드 검색 앱",strengths:["벡터 + 키워드 하이브리드 검색","멀티 테넌시 지원","GraphQL API"],limitations:["Pinecone보다 복잡","높은 운영 지식 요구","작은 커뮤니티"],insight:"멀티 테넌트 아키텍처나 하이브리드 검색이 필요할 때." },
-  "mlflow":              { pricing:"오픈소스",bestFit:"MLOps팀",strengths:["오픈소스 MLOps 표준","모델 레지스트리 & 배포","Databricks 깊은 연동"],limitations:["W&B 대비 덜 세련된 UI","GenAI 기능 따라잡는 중","전통적 ML에 더 적합"],insight:"오픈소스 MLOps 백본." },
-  "chroma":              { pricing:"오픈소스",bestFit:"AI 스타트업 & 프로토타입",strengths:["가장 빠른 벡터DB 시작","Python 네이티브","활발한 커뮤니티"],limitations:["프로덕션 하드닝 부족","엔터프라이즈 입지 작음","대규모 확장성 제한"],insight:"가장 빠른 RAG 프로토타입." },
   "elevenlabs":          { pricing:"프리미엄",bestFit:"음성 콘텐츠팀",strengths:["최고 수준 AI 음성 복제","29+ 언어 지원","실시간 스트리밍 음성 API"],limitations:["오디오 출력만 가능","대량 사용 시 프리미엄 가격","음성 복제 IP 우려"],insight:"AI 음성 분야 확고한 1위. 팟캐스터, 영상 제작자 표준." },
   "midjourney":          { pricing:"구독 $10~60/월",bestFit:"크리에이티브 & 마케팅",strengths:["업계 최고 이미지 품질 & 미감","일관된 스타일 출력","활발한 커뮤니티"],limitations:["Discord 전용 인터페이스","공개 API 없음","상업적 사용 조건 제한"],insight:"AI 이미지 품질의 골드 스탠다드." },
   "stability":           { pricing:"오픈소스 + API",bestFit:"개발자 & 스타트업",strengths:["오픈소스 — 완전한 커스터마이징","자체 호스팅 & API 옵션","저비용 대량 생성"],limitations:["Midjourney 대비 기본 품질 낮음","프롬프트 엔지니어링 필요","콘텐츠 모더레이션 과제"],insight:"개발자의 이미지 AI. 풀 컨트롤과 파인튜닝." },
@@ -229,8 +223,6 @@ const COST_CALC_PARAMS = {
   wandb: { type:"infra",     monthlyFixed:60,                     label:"W&B Pro",                labelKo:"W&B Pro" },
   "llamaindex":{ type:"free_oss",                                       label:"Open source (free)",     labelKo:"오픈소스 (무료)" },
   weaviate: { type:"infra",     monthlyFixed:45,                     label:"Weaviate Flex",          labelKo:"Weaviate Flex" },
-  "mlflow":    { type:"free_oss",                                       label:"Open source (free)",     labelKo:"오픈소스 (무료)" },
-  "chroma":    { type:"free_oss",                                       label:"Open source (free)",     labelKo:"오픈소스 (무료)" },
   "elevenlabs":{ type:"per_user",  perUser:22,                          label:"ElevenLabs Creator",     labelKo:"ElevenLabs Creator" },
   "midjourney":{ type:"per_user",  perUser:10,                          label:"Midjourney Basic",       labelKo:"Midjourney Basic" },
   "stability": { type:"free_oss",                                       label:"Open source (free)",     labelKo:"오픈소스 (무료)" },
@@ -279,7 +271,7 @@ const DECISION_BUDGET_BONUS = {
     foundation:{ llama:6, deepseek:6, kimi:5, mistral:4, gemini:3, cohere:3, perplexity:3, gpt4o:-4, claude35:-1 },
     platform:{ huggingface:6, groq:5, vertex:3, bedrock:1, "azure-openai":-2, databricks:-5, "nvidia-nim":-4 },
     vertical:{ "github-copilot":6, cursor:3, coderabbit:1, "sap-joule":2, glean:2, "ms-copilot":-2, "salesforce-einstein":-3, servicenow:-4 },
-    tooling:{ mlflow:5, chroma:4, llamaindex:4, langchain:3, weaviate:2, pinecone:1 },
+    tooling:{ llamaindex:4, langchain:3, weaviate:2, pinecone:1 },
   },
   moderate: {
     foundation:{ claude35:2, gemini:2, cohere:2, mistral:1, gpt4o:1, perplexity:1 },
@@ -291,7 +283,7 @@ const DECISION_BUDGET_BONUS = {
     foundation:{ claude35:4, gpt4o:4, gemini:3, cohere:2 },
     platform:{ "azure-openai":6, bedrock:5, vertex:4, databricks:3, "nvidia-nim":2 },
     vertical:{ "ms-copilot":5, "salesforce-einstein":5, servicenow:5, glean:4, "sap-joule":4, cognition:3, coderabbit:3, cursor:2 },
-    tooling:{ langchain:4, pinecone:3, wandb:2, mlflow:2, weaviate:2 },
+    tooling:{ langchain:4, pinecone:3, wandb:2, weaviate:2 },
   },
 };
 
@@ -306,20 +298,20 @@ const DECISION_SOVEREIGNTY_BONUS = {
     foundation:{ llama:7, mistral:5, cohere:5, claude35:2, deepseek:-4, gpt4o:-5, gemini:-4 },
     platform:{ "nvidia-nim":8, bedrock:4, "azure-openai":3, databricks:3, huggingface:2, vertex:-1 },
     vertical:{ "sap-joule":4, servicenow:2, "ms-copilot":2, "salesforce-einstein":1, glean:1, coderabbit:3, cognition:1, cursor:-2 },
-    tooling:{ mlflow:7, weaviate:5, langchain:4, llamaindex:4, chroma:3, pinecone:-2, wandb:1 },
+    tooling:{ weaviate:5, langchain:4, llamaindex:4, pinecone:-2, wandb:1 },
   },
 };
 
 const DECISION_USE_CASE_BONUS = {
-  "customer-service": { foundation:{ claude35:5, gpt4o:4, cohere:4, llama:2 }, platform:{ "azure-openai":4, bedrock:4, vertex:2, groq:3 }, vertical:{ servicenow:5, "salesforce-einstein":4, "ms-copilot":3, glean:3 }, tooling:{ pinecone:4, langchain:3, llamaindex:2, weaviate:2, chroma:1 } },
-  "doc-intel":        { foundation:{ claude35:5, gemini:4, cohere:4, gpt4o:2, mistral:2 }, platform:{ bedrock:4, vertex:4, "azure-openai":2, databricks:2 }, vertical:{ glean:5, servicenow:4, "sap-joule":3, "ms-copilot":2 }, tooling:{ llamaindex:5, pinecone:4, weaviate:4, chroma:2, langchain:2 } },
-  "code-assist":      { foundation:{ deepseek:5, kimi:5, claude35:5, gpt4o:4, llama:3, mistral:2, grok:2 }, platform:{ huggingface:4, "nvidia-nim":4, bedrock:2, "azure-openai":2, groq:3 }, vertical:{ "github-copilot":8, cursor:8, cognition:6, coderabbit:5 }, tooling:{ langchain:4, wandb:4, mlflow:2, chroma:2 } },
+  "customer-service": { foundation:{ claude35:5, gpt4o:4, cohere:4, llama:2 }, platform:{ "azure-openai":4, bedrock:4, vertex:2, groq:3 }, vertical:{ servicenow:5, "salesforce-einstein":4, "ms-copilot":3, glean:3 }, tooling:{ pinecone:4, langchain:3, llamaindex:2, weaviate:2 } },
+  "doc-intel":        { foundation:{ claude35:5, gemini:4, cohere:4, gpt4o:2, mistral:2 }, platform:{ bedrock:4, vertex:4, "azure-openai":2, databricks:2 }, vertical:{ glean:5, servicenow:4, "sap-joule":3, "ms-copilot":2 }, tooling:{ llamaindex:5, pinecone:4, weaviate:4, langchain:2 } },
+  "code-assist":      { foundation:{ deepseek:5, kimi:5, claude35:5, gpt4o:4, llama:3, mistral:2, grok:2 }, platform:{ huggingface:4, "nvidia-nim":4, bedrock:2, "azure-openai":2, groq:3 }, vertical:{ "github-copilot":8, cursor:8, cognition:6, coderabbit:5 }, tooling:{ langchain:4, wandb:4 } },
   "sales-intel":      { foundation:{ gpt4o:5, cohere:4, claude35:3, gemini:2 }, platform:{ "azure-openai":5, databricks:4, bedrock:2, vertex:2 }, vertical:{ "salesforce-einstein":8, "ms-copilot":4, glean:4, "sap-joule":2 }, tooling:{ pinecone:4, langchain:4, weaviate:2, llamaindex:2 } },
-  "content-gen":      { foundation:{ gpt4o:5, gemini:4, claude35:4, mistral:2, llama:2 }, platform:{ "azure-openai":5, vertex:4, bedrock:2, huggingface:2 }, vertical:{ "ms-copilot":5, "salesforce-einstein":4 }, tooling:{ langchain:5, chroma:2 } },
-  "data-analytics":   { foundation:{ gemini:5, deepseek:4, kimi:3, gpt4o:2, mistral:2 }, platform:{ vertex:5, databricks:5, "nvidia-nim":2, bedrock:2 }, vertical:{ "sap-joule":5, glean:3, "ms-copilot":2 }, tooling:{ mlflow:5, wandb:4, llamaindex:2, pinecone:2 } },
+  "content-gen":      { foundation:{ gpt4o:5, gemini:4, claude35:4, mistral:2, llama:2 }, platform:{ "azure-openai":5, vertex:4, bedrock:2, huggingface:2 }, vertical:{ "ms-copilot":5, "salesforce-einstein":4 }, tooling:{ langchain:5 } },
+  "data-analytics":   { foundation:{ gemini:5, deepseek:4, kimi:3, gpt4o:2, mistral:2 }, platform:{ vertex:5, databricks:5, "nvidia-nim":2, bedrock:2 }, vertical:{ "sap-joule":5, glean:3, "ms-copilot":2 }, tooling:{ wandb:4, llamaindex:2, pinecone:2 } },
   "e-commerce":       { foundation:{ gpt4o:4, claude35:3, gemini:4, cohere:3 }, platform:{ "azure-openai":4, bedrock:3, vertex:3 }, vertical:{ "salesforce-einstein":6, "ms-copilot":3, glean:3 }, tooling:{ pinecone:5, langchain:4, llamaindex:3 } },
   "legal":            { foundation:{ claude35:7, gpt4o:4, mistral:3, cohere:3, perplexity:3 }, platform:{ "azure-openai":5, bedrock:4 }, vertical:{ glean:5, "ms-copilot":3 }, tooling:{ pinecone:4, llamaindex:4, langchain:3 } },
-  "tax-advisory":     { foundation:{ claude35:6, gpt4o:4, gemini:3, perplexity:3 }, platform:{ "azure-openai":5, databricks:4, bedrock:3 }, vertical:{ "sap-joule":6, "salesforce-einstein":3 }, tooling:{ mlflow:3, langchain:3, pinecone:3 } },
+  "tax-advisory":     { foundation:{ claude35:6, gpt4o:4, gemini:3, perplexity:3 }, platform:{ "azure-openai":5, databricks:4, bedrock:3 }, vertical:{ "sap-joule":6, "salesforce-einstein":3 }, tooling:{ langchain:3, pinecone:3 } },
   "video-creation":   { foundation:{ gpt4o:3, gemini:4, claude35:2, grok:2 }, platform:{ "azure-openai":3, vertex:4 }, vertical:{ "ms-copilot":3 }, tooling:{ langchain:3 } },
   "advertising":      { foundation:{ gpt4o:5, gemini:4, claude35:3, llama:2, grok:2 }, platform:{ "azure-openai":4, vertex:3, bedrock:2 }, vertical:{ "ms-copilot":5, "salesforce-einstein":5 }, tooling:{ langchain:4, pinecone:3 } },
   "blog-seo":         { foundation:{ gpt4o:5, claude35:4, gemini:3, deepseek:3, llama:2, perplexity:4 }, platform:{ "azure-openai":3, huggingface:3, bedrock:2, groq:2 }, vertical:{ "ms-copilot":4, glean:3 }, tooling:{ langchain:5, llamaindex:3, pinecone:2 } },
@@ -338,8 +330,8 @@ const DECISION_VERTICAL_COMPAT = {
 };
 const DECISION_TOOLING_COMPAT = {
   "azure-openai":{ langchain:2, pinecone:1 }, bedrock:{ langchain:2, pinecone:2, llamaindex:1 },
-  vertex:{ llamaindex:2, mlflow:1 }, "nvidia-nim":{ mlflow:3, langchain:1, weaviate:1 },
-  databricks:{ mlflow:4, wandb:1 }, huggingface:{ chroma:2, langchain:1, mlflow:1 }, groq:{ langchain:2, chroma:1 },
+  vertex:{ llamaindex:2 }, "nvidia-nim":{ langchain:1, weaviate:1 },
+  databricks:{ wandb:1 }, huggingface:{ langchain:1 }, groq:{ langchain:2 },
 };
 
 function vf(v, f, lang) { if (lang==="ko" && KO[v.id]) return KO[v.id][f] ?? v[f]; return v[f]; }

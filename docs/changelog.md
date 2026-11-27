@@ -5,6 +5,15 @@
 
 ---
 
+## [1.7.2] 2026-11-27 — Prune overlapping tooling vendors
+
+### Removed
+- **MLflow**: Databricks(Platform 레이어)와 중복되는 오픈소스 MLOps 도구라 제외
+- **Chroma**: 프로토타입용 벡터 DB로 엔터프라이즈 구매 판단 비중이 낮아 제외 (벡터 DB는 Pinecone·Weaviate로 커버)
+- LOGOS / V / KO / 비용 계산 / Decision Flow 보너스·호환성 테이블에서 함께 정리 → 총 38개 벤더
+
+---
+
 ## [1.7.1] 2026-11-27 — Add Kimi & Seedance
 
 ### Added
