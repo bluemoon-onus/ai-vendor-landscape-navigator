@@ -5,6 +5,17 @@
 
 ---
 
+## [1.7.3] 2026-11-27 — English copy review
+
+### Changed
+- 영어 UI·벤더 설명 문구 42곳 다듬기 (어색한 표현, 문법, 하이픈·대소문자 통일)
+  - Decision Flow: "Public Cloud OK" → "Public Cloud Allowed", "Private / On-premise Required" → "Private or On-Premises Required", Step 2 질문 문구 재작성
+  - 지표명 "Enterprise Ready" → "Enterprise Readiness", "Best Cost Efficiency" → "Cost-Efficiency Leaders"
+  - 벤더 설명: "State-of-art" → "State-of-the-art", "Don't-put-all-eggs-in-one-basket play" 등 구어체 정리
+- Midjourney 약점 "Discord-only interface" → "Web & Discord only" (웹 앱 출시 반영)
+
+---
+
 ## [1.7.2] 2026-11-27 — Prune overlapping tooling vendors
 
 ### Removed
