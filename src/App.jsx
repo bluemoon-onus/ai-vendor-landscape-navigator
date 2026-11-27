@@ -494,6 +494,9 @@ body{font-family:'Outfit',sans-serif;background:var(--bg);color:var(--txt);font-
 const IconMap = { Sparkles, Zap, Building2, Wrench, Film };
 
 /* ── VENDOR NODE ──────────────────────────────────────────────────────── */
+// Only one vendor tooltip may be open at a time; opening a new one closes the previous.
+let closeActiveVendorTooltip = null;
+
 function VendorNode({ vendor, isHighlighted, isDimmed, isSelected, onClick, delay=0, lang }) {
   const cls = ["vn", isDimmed&&"dim", isHighlighted&&!isDimmed&&"glow", isSelected&&"sel"].filter(Boolean).join(" ");
   const layerMeta = LAYERS.find(layer => layer.id===vendor.layer);
@@ -504,16 +507,38 @@ function VendorNode({ vendor, isHighlighted, isDimmed, isSelected, onClick, dela
   const insight = vf(vendor, "insight", lang);
   const isTooltipVisible = !!tooltipStyle;
   const clearHoverTimer = () => { if (timerRef.current) { window.clearTimeout(timerRef.current); timerRef.current = null; } };
-  const updateTooltipPosition = () => { if (!nodeRef.current) { setTooltipStyle(null); return; } setTooltipStyle(getVendorTooltipPosition(nodeRef.current.getBoundingClientRect())); };
-  const hideTooltip = () => { clearHoverTimer(); setTooltipStyle(null); };
-  const handleMouseEnter = () => { if (isDimmed) return; clearHoverTimer(); timerRef.current = window.setTimeout(updateTooltipPosition, 400); };
-  useEffect(() => () => clearHoverTimer(), []);
+  const hideTooltip = () => {
+    clearHoverTimer();
+    setTooltipStyle(null);
+    if (closeActiveVendorTooltip === hideTooltipRef.current) closeActiveVendorTooltip = null;
+  };
+  const hideTooltipRef = useRef(hideTooltip);
+  hideTooltipRef.current = hideTooltip;
+  const showTooltip = () => {
+    timerRef.current = null;
+    if (!nodeRef.current || !nodeRef.current.matches(":hover")) return;
+    if (closeActiveVendorTooltip && closeActiveVendorTooltip !== hideTooltipRef.current) closeActiveVendorTooltip();
+    closeActiveVendorTooltip = hideTooltipRef.current;
+    setTooltipStyle(getVendorTooltipPosition(nodeRef.current.getBoundingClientRect()));
+  };
+  const handleMouseEnter = () => { if (isDimmed) return; clearHoverTimer(); timerRef.current = window.setTimeout(showTooltip, 400); };
+  useEffect(() => () => { clearHoverTimer(); if (closeActiveVendorTooltip === hideTooltipRef.current) closeActiveVendorTooltip = null; }, []);
   useEffect(() => {
     if (!isTooltipVisible) return undefined;
-    const handleViewportChange = () => updateTooltipPosition();
-    window.addEventListener("resize", handleViewportChange);
-    window.addEventListener("scroll", handleViewportChange, true);
-    return () => { window.removeEventListener("resize", handleViewportChange); window.removeEventListener("scroll", handleViewportChange, true); };
+    const close = () => hideTooltipRef.current();
+    const onKey = (e) => { if (e.key === "Escape") close(); };
+    window.addEventListener("keydown", onKey);
+    window.addEventListener("pointerdown", close, true);
+    window.addEventListener("resize", close);
+    window.addEventListener("scroll", close, true);
+    window.addEventListener("blur", close);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      window.removeEventListener("pointerdown", close, true);
+      window.removeEventListener("resize", close);
+      window.removeEventListener("scroll", close, true);
+      window.removeEventListener("blur", close);
+    };
   }, [isTooltipVisible]);
 
   return (
