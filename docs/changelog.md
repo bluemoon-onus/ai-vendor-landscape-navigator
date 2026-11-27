@@ -5,6 +5,27 @@
 
 ---
 
+## [1.7.0] 2026-11-27 — Vendor & model data refresh (Nov 2026)
+
+### Added
+- 신규 벤더 3종 (Enterprise AI Apps): **Cursor** (Anysphere, SpaceX 인수), **CodeRabbit** (AI 코드 리뷰), **Devin** (Cognition, 구 Windsurf 포함)
+- Decision Flow 점수표에 신규 벤더 반영 (code-assist / 예산 / 소버린 보너스)
+
+### Changed
+- Foundation 모델: GPT-6.2 Sol, Claude Sonnet 5.5, Gemini 4 Neon, Mistral Large 4, DeepSeek V4-Pro, Grok 4.7, Command A+ 기준으로 가격·강점·인사이트 갱신
+- **Grok**: xAI → SpaceXAI(SpaceX) 편입, Cursor 인수, $2/$6 가격 반영
+- **Cohere**: Command A+ 오픈 웨이트, North 플랫폼, Series E(C$35.7B), Aleph Alpha 인수 반영 — 소버린 AI로 재포지셔닝
+- Llama → "Llama · Muse" (Meta 오픈 모델 브랜드 전환)
+- 리브랜딩: Azure OpenAI → Microsoft Foundry, Vertex AI → Gemini Agent Platform, Einstein GPT → Agentforce, Runway Gen-3 → Gen-4.5
+- 가격 갱신: Groq, Glean, M365 Copilot($21 Business), GitHub Copilot(AI Credits), Pinecone, Weaviate, W&B(CoreWeave), ElevenLabs, Runway, HeyGen
+- Ecosystem Assessment 핵심 인사이트 문구 최신화
+
+### Notes (미확인 수치 — 추정치로 표기)
+- Cohere Command A+ API 단가, Glean·ServiceNow 좌석 가격, Devin Teams 과금 단위
+- Gemini 플래그십 가격은 2026-12-01부터 2배 인상 예정
+
+---
+
 ## [1.6.0] 2026-03-26 — Ecosystem Assessment + light-mode color fix
 
 ### Added
